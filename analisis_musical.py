@@ -1,3 +1,6 @@
+"""Motor V10: DSP multirrasgo, seguimiento de pulso variable y caché segura.
+No necesita modelos descargados ni conexión. Los resultados son estimaciones.
+"""
 import hashlib, json, os, tempfile, threading
 from pathlib import Path
 import numpy as np

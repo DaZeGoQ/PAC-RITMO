@@ -1,3 +1,6 @@
+"""Mundos ilustrados por capas con parallax y animaciones reactivas.
+Cada capa se mueve independientemente; no hay fotos ni zoom sobre una imagen fija.
+"""
 import math
 import random
 from pathlib import Path

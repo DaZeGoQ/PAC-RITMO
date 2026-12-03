@@ -1,3 +1,20 @@
+"""
+PAC-RITMO  -  Pac-Man inverso dirigido por TU música (.mp3)
+
+Tú persigues a los fantasmas y ELLOS HUYEN de ti. La canción y la IA deciden cómo es el mapa, los
+colores, la forma de los fantasmas y cómo actúan, siempre pegados al ritmo.
+
+Requisitos:  pip install pygame numpy mutagen
+Archivos:    pacman_ritmo.py (este) + nucleo.py + sonido.py, en la misma carpeta.
+Ejecutar:    python pacman_ritmo.py            (pantalla completa)
+             python pacman_ritmo.py --ventana  (en ventana)
+
+Subir canciones: tecla U, arrastrar MP3 o copiarlos a canciones/ (incluidas subcarpetas).
+                 Los audios no vienen incluidos. Usa tus propias copias.
+
+Controles:  Flechas / WASD mover | ENTER aceptar | ESC pausa / atrás | F11 pantalla completa
+            , y . ajustan la sincronía | F2 música | F4 efectos suaves (menos destellos) | F1 depuración
+"""
 import os
 import io
 import sys

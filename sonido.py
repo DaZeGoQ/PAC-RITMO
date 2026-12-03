@@ -1,3 +1,11 @@
+"""
+sonido.py  -  audio de PAC-RITMO
+
+  * analyze_song(): motor V10 de analisis_musical.py; tempo variable, 128 bandas Mel,
+                     HPSS, cromagrama, secciones, clímax, silencios y caché persistente.
+  * Efectos y música de menú sintetizados (no hay archivos de audio incluidos).
+  * Audio: reproduce el mp3 del usuario y da su posición exacta para sincronizar el juego.
+"""
 import bisect
 import math
 import random

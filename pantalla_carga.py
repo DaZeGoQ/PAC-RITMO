@@ -1,3 +1,48 @@
+# -*- coding: utf-8 -*-
+"""
+Pantalla de carga con música de fondo.
+
+Requiere:  pip install pygame      (no necesita numpy ni archivos de audio)
+
+Qué hace
+  - Fondo con zoom suave, "latido" al compás de la música y barrido de brillo.
+  - Notas musicales y chispas flotando; ecualizador animado.
+  - Barra de progreso con degradado, rayas animadas y un robot que se come los
+    puntos mientras persigue a una criatura.
+  - Música chiptune generada por código (loop de 8 compases) sincronizada con
+    los efectos visuales. Si pones "musica_carga.mp3/.ogg/.wav" junto a este archivo,
+    se usa esa en lugar de la generada.
+  - Las tareas de carga se ejecutan en un hilo aparte, así la animación NUNCA se congela.
+
+Personajes propios (opcional): guarda "personajes.png" (PNG con transparencia: el personaje
+de la izquierda es el cazador y los demás son los fantasmas) en .vscode/imagenes/ o junto a
+este archivo. En la barra, el cazador se come a los fantasmas conforme avanza la carga.
+(También sirven "cazador.png" y "presa.png" sueltos.) Sin ellos se usan los personajes
+dibujados por código.
+Opcional: "cazador_cerrado.png" (el cazador con la boca cerrada) para que abra y cierre la
+boca; si no existe, el cazador "mastica" estirando y comprimiendo el sprite.
+Al acercarse el cazador, cada fantasma se asusta (azul, parpadea y trata de huir); al
+alcanzarlo se lo traga, con onda expansiva, puntos, notas y un sonido.
+
+Teclas: M = silenciar / activar música, ESC = salir.
+
+Uso desde el juego:
+    from pantalla_carga import run_loading
+
+    tareas = [
+        ("Generando música...",   crear_musica),
+        ("Cargando sprites...",   cargar_sprites),
+        ("Construyendo laberinto...", generar_laberinto),
+    ]
+    run_loading(screen, tareas)
+
+Notas
+  * Las funciones de las tareas corren en un hilo secundario: cargar archivos,
+    generar sonidos o calcular datos está bien. Evita crear la ventana o llamar
+    a .convert() / .convert_alpha() dentro de ellas (hazlo antes o después).
+  * La música usa el mismo formato de mixer que sonido.py (44100 Hz, 16 bits,
+    estéreo), así que no interfiere con el audio de tu juego.
+"""
 import array
 import math
 import os
