@@ -1,0 +1,5 @@
+pygame>=2.5.2
+numpy>=1.24
+mutagen>=1.47
+scipy>=1.10
+soundfile>=0.12.1

@@ -1,0 +1,12 @@
+{
+  "mi_musica": [],
+  "latency": 0.0,
+  "excluded": [],
+  "playlists": [
+    {
+      "name": "Mi playlist",
+      "paths": []
+    }
+  ],
+  "active_playlist": 0
+}
